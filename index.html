@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContentFlow — Social Media Content Calendar &amp; Caption Studio</title>
+<meta name="description" content="Plan 30 days of social media posts for a small business in minutes: balanced content pillars, a visual calendar, ready-to-post captions with hooks and hashtags, and a consistency score. Pure HTML, CSS and JavaScript.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">C</span>
+      <div><strong>ContentFlow</strong><small>Content calendar &amp; caption studio</small></div>
+    </div>
+    <nav class="topnav">
+      <a href="#planner">Planner</a><a href="#calendar">Calendar</a><a href="#studio">Caption studio</a><a href="#insights">Insights</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">For small businesses that post “when they remember”</p>
+    <h1>Thirty days of posts, planned in minutes.</h1>
+    <p class="lede">Pick a business, choose how often you can post, and ContentFlow builds a balanced
+    30-day calendar — education, proof, offers, behind-the-scenes, community and FAQs — with a
+    ready-to-post caption, hook, call to action and hashtags for every single post.</p>
+    <div class="preset-row" id="presetRow" role="group" aria-label="Demo business"></div>
+  </section>
+
+  <section class="stats" aria-label="Plan summary">
+    <article class="stat"><span id="statPlanned">0</span><small>Posts planned (30 days)</small></article>
+    <article class="stat"><span id="statReady">0%</span><small>Drafted or beyond</small></article>
+    <article class="stat"><span id="statScore">0</span><small>Consistency score / 100</small></article>
+    <article class="stat"><span id="statReach">0</span><small>Est. monthly reach*</small></article>
+  </section>
+  <p class="fineprint">*Reach is a planning estimate from follower count and format mix — a guide for comparing plans, not a promise.</p>
+
+  <section class="card" id="planner">
+    <h2>1 · Build the plan</h2>
+    <div class="grid controls">
+      <label>Business name<input id="bizName" type="text" autocomplete="off"></label>
+      <label>City<input id="bizCity" type="text" autocomplete="off"></label>
+      <label>Followers (all platforms)<input id="bizFollowers" type="number" min="0" step="50"></label>
+      <label>Main goal
+        <select id="goalSel"></select>
+      </label>
+      <label>Posts per week
+        <select id="perWeekSel">
+          <option value="3">3 — sustainable start</option>
+          <option value="5" selected>5 — steady growth</option>
+          <option value="7">7 — daily presence</option>
+        </select>
+      </label>
+      <fieldset class="platforms"><legend>Platforms</legend><div id="platformRow"></div></fieldset>
+    </div>
+    <div class="row gap wrap-row">
+      <button class="btn primary" id="generateBtn" type="button">Generate my 30-day plan</button>
+      <button class="btn" id="addPostBtn" type="button">+ Add custom post</button>
+      <button class="btn ghost" id="resetBtn" type="button">Reset demo</button>
+    </div>
+    <p class="hint" id="planHint"></p>
+  </section>
+
+  <section class="card" id="calendar">
+    <div class="row between wrap-row">
+      <h2>2 · Your calendar</h2>
+      <div class="row gap">
+        <button class="btn small" id="prevMonthBtn" type="button" aria-label="Previous month">←</button>
+        <strong id="monthLabel"></strong>
+        <button class="btn small" id="nextMonthBtn" type="button" aria-label="Next month">→</button>
+      </div>
+    </div>
+    <div class="legend" id="pillarLegend"></div>
+    <div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+
+    <h3 class="subhead">Post queue</h3>
+    <div class="grid filters">
+      <label>Search<input id="searchInp" type="search" placeholder="Title, service, platform…"></label>
+      <label>Pillar<select id="pillarFilter"><option value="">All pillars</option></select></label>
+      <label>Platform<select id="platformFilter"><option value="">All platforms</option></select></label>
+      <label>Status<select id="statusFilter"><option value="">All statuses</option></select></label>
+    </div>
+    <div id="queueList" class="queue"></div>
+    <div class="row gap wrap-row">
+      <button class="btn" id="csvBtn" type="button">Export CSV</button>
+      <button class="btn" id="copyWeekBtn" type="button">Copy next 7 days</button>
+      <button class="btn" id="printBtn" type="button">Print plan</button>
+    </div>
+  </section>
+
+  <section class="card" id="studio">
+    <h2>3 · Caption studio</h2>
+    <p class="hint" id="studioHint">Select any post in the calendar or queue and ContentFlow writes three caption options for it.</p>
+    <div id="editorBox"></div>
+    <div id="captionBox" class="captions"></div>
+  </section>
+
+  <section class="card" id="insights">
+    <h2>4 · Balance &amp; insights</h2>
+    <div class="grid two">
+      <div>
+        <h3 class="subhead">Content pillar balance</h3>
+        <canvas id="pillarChart" width="520" height="260" aria-label="Bar chart of posts per content pillar"></canvas>
+      </div>
+      <div>
+        <h3 class="subhead">What to fix next</h3>
+        <ul id="adviceList" class="advice"></ul>
+        <h3 class="subhead">Platform mix</h3>
+        <div id="platformMix"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>ContentFlow is a front-end demo by <strong>Salehin Shahed</strong> (FlowCraft Agency). All businesses,
+    followers and results shown are fictional. Your plan is saved only in this browser (localStorage) —
+    nothing is sent anywhere. Suggested posting times are general guidance; check your own platform
+    analytics and adjust.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
